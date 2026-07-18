@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        if (localStorage.getItem('adx_logged_in') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinityAdX | Wallet & Transactions</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .filter-tabs-container {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding: 5px 0 15px 0;
+            scrollbar-width: none; /* Hide scrollbar Firefox */
+        }
+        .filter-tabs-container::-webkit-scrollbar {
+            display: none; /* Hide scrollbar Chrome/Safari */
+        }
+        .filter-btn-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn-item.active {
+            background: rgba(0, 243, 255, 0.15);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .deposit-method-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+        .deposit-method-card:hover, .deposit-method-card.active {
+            background: rgba(0, 243, 255, 0.05);
+            border-color: var(--primary);
+        }
+        .deposit-method-card i {
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+        .deposit-method-details {
+            flex-grow: 1;
+            margin-left: 15px;
+            text-align: left;
+        }
+        .deposit-method-name {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: #ffffff;
+        }
+        .deposit-method-desc {
+            font-size: 0.7rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Full Screen Premium Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <img class="loading-logo" src="assets/logo.svg" alt="InfinityAdX Logo">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Wallet</div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-container">
+        
+        <!-- Premium Background Gradients & Glow -->
+        <div class="bg-glow-lights">
+            <div class="glow-light-blue"></div>
+            <div class="glow-light-purple"></div>
+        </div>
+        <div id="particles-container" class="particles-container"></div>
+
+        <!-- Sticky Header Glass -->
+        <header class="header-glass" style="padding: 10px 20px;">
+            <a href="index.html?tab=home" class="header-logo-container">
+                <img class="header-logo" src="assets/logo.svg" alt="InfinityAdX Logo" style="width: 28px; height: 28px;">
+                <span class="header-title" style="font-size: 1.1rem; color: #00d2ff; background: none; -webkit-text-fill-color: initial;">Wallet Center</span>
+            </a>
+            <div class="header-actions" style="gap: 12px;">
+                <button class="header-btn" onclick="openMenuDrawer()" style="width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #94a3b8; cursor: pointer;">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a href="profile.html" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #ffaa00; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 10px rgba(255, 170, 0, 0.4);">
+                    <img id="header-profile-avatar" src="" style="width: 100%; height: 100%; object-fit: cover;" alt="Profile">
+                </a>
+            </div>
+        </header>
+
+        <main class="main-content-scroll" style="flex-grow: 1; padding: 20px; z-index: 10;">
+
+            <!-- Wallet Overview Card -->
+            <div class="balance-card-glass" style="margin-bottom: 25px;">
+                <h3 class="balance-title">Current Balance</h3>
+                <div class="balance-amount" id="current-balance-display-val">₹0.00</div>
+                <div style="display: flex; gap: 15px; margin-top: 15px;">
+                    <button class="primary-action-btn" style="flex: 1;" onclick="openDepositModal()">
+                        <i class="fa-solid fa-plus-circle"></i> Deposit Money
+                    </button>
+                    <a href="withdraw.html" class="primary-action-btn" style="flex: 1; background: linear-gradient(135deg, #9d4edd, #7b2cbf); box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3); color: white;">
+                        <i class="fa-solid fa-minus-circle"></i> Withdraw
+                    </a>
+                </div>
+            </div>
+
+            <!-- Transactions List Section -->
+            <div class="transaction-history-section">
+                <h3 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Transaction Ledger</h3>
+                
+                <!-- Filter Tabs for Transaction Types/Statuses -->
+                <div class="filter-tabs-container">
+                    <button class="filter-btn-item active" onclick="filterTransactions('all')">All</button>
+                    <button class="filter-btn-item" onclick="filterTransactions('deposit')">Deposits</button>
+                    <button class="filter-btn-item" onclick="filterTransactions('withdraw')">Withdrawals</button>
+                    <button class="filter-btn-item" onclick="filterTransactions('pending')">Pending</button>
+                    <button class="filter-btn-item" onclick="filterTransactions('approved')">Approved</button>
+                    <button class="filter-btn-item" onclick="filterTransactions('rejected')">Rejected</button>
+                </div>
+
+                <!-- Transaction List -->
+                <div class="transaction-list-wrapper" id="wallet-transactions-list-container">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Deposit Money Modal Overlay -->
+        <div id="deposit-modal-overlay" class="modal-overlay">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <h3 class="modal-title">Deposit Funds</h3>
+                    <button class="modal-close-btn" onclick="closeDepositModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="form-group-item">
+                    <label class="form-label-title">Select Deposit Method</label>
+                    <div class="deposit-method-card active" onclick="selectDepositMethod('UPI')">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <div class="deposit-method-details">
+                            <div class="deposit-method-name">UPI / QR Transfer</div>
+                            <div class="deposit-method-desc">Instant approval using UPI reference ID</div>
+                        </div>
+                        <i class="fa-solid fa-circle-check" style="font-size: 1rem;"></i>
+                    </div>
+                    <div class="deposit-method-card" onclick="selectDepositMethod('Bank')">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <div class="deposit-method-details">
+                            <div class="deposit-method-name">IMPS / Bank Transfer</div>
+                            <div class="deposit-method-desc">Processed within 30 minutes</div>
+                        </div>
+                        <i class="fa-regular fa-circle" id="bank-radio-circle" style="font-size: 1rem; color: #64748b;"></i>
+                    </div>
+                </div>
+
+                <!-- QR payment screen (shown for UPI) -->
+                <div id="upi-deposit-info-box" style="display: block; text-align: center; background: rgba(255, 255, 255, 0.02); border-radius: 18px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 15px;">
+                    <span style="font-size: 0.7rem; color: #94a3b8; display: block; margin-bottom: 5px;">Scan UPI QR Code to Pay</span>
+                    <!-- Inline SVG QR Code -->
+                    <div style="background: white; padding: 8px; width: 110px; height: 110px; margin: 0 auto 10px auto; border-radius: 8px;">
+                        <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+                            <rect width="100" height="100" fill="white" />
+                            <rect x="5" y="5" width="25" height="25" fill="black" />
+                            <rect x="10" y="10" width="15" height="15" fill="white" />
+                            <rect x="70" y="5" width="25" height="25" fill="black" />
+                            <rect x="75" y="10" width="15" height="15" fill="white" />
+                            <rect x="5" y="70" width="25" height="25" fill="black" />
+                            <rect x="10" y="75" width="15" height="15" fill="white" />
+                            <rect x="40" y="40" width="20" height="20" fill="black" />
+                            <rect x="45" y="45" width="10" height="10" fill="white" />
+                            <rect x="40" y="10" width="5" height="15" fill="black" />
+                            <rect x="55" y="15" width="10" height="10" fill="black" />
+                            <rect x="15" y="45" width="15" height="5" fill="black" />
+                            <rect x="70" y="45" width="15" height="15" fill="black" />
+                            <rect x="40" y="70" width="20" height="5" fill="black" />
+                            <rect x="70" y="70" width="15" height="20" fill="black" />
+                        </svg>
+                    </div>
+                    <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary);">UPI: adxpayment@ybl</span>
+                </div>
+
+                <!-- Bank details screen (shown for Bank) -->
+                <div id="bank-deposit-info-box" style="display: none; background: rgba(255, 255, 255, 0.02); border-radius: 18px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 15px; font-size: 0.8rem; line-height: 1.6;">
+                    <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8">Bank Name:</span><span style="font-weight:700">ICICI Bank</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8">Account Holder:</span><span style="font-weight:700">InfinityAdX Solutions</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8">Account Number:</span><span style="font-weight:700">000405001243</span></div>
+                    <div style="display: flex; justify-content: space-between;"><span style="color:#94a3b8">IFSC Code:</span><span style="font-weight:700">ICIC0000004</span></div>
+                </div>
+
+                <div class="form-group-item">
+                    <label class="form-label-title" for="deposit-amount-input">Deposit Amount (₹)</label>
+                    <input type="number" id="deposit-amount-input" class="form-input-field" placeholder="Enter amount (min ₹500)" value="1000">
+                </div>
+
+                <div class="form-group-item">
+                    <label class="form-label-title" for="deposit-reference-input" id="reference-input-label">UPI UTR / Reference Transaction ID</label>
+                    <input type="text" id="deposit-reference-input" class="form-input-field" placeholder="12-digit transaction ID">
+                </div>
+
+                <div class="form-btn-actions">
+                    <button class="form-cancel-btn" onclick="closeDepositModal()">Cancel</button>
+                    <button class="form-submit-btn" onclick="submitDepositForm()">Submit Request</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hamburger Menu Drawer Overlay & Panel -->
+        <div id="menu-drawer" class="menu-drawer-overlay" onclick="closeMenuDrawer()">
+            <div class="menu-drawer-panel" onclick="event.stopPropagation()">
+                <div class="menu-drawer-header">
+                    <div class="menu-drawer-brand">
+                        <img src="assets/logo.svg" alt="Logo" style="width: 24px; height: 24px;">
+                        <span>InfinityAdX Menu</span>
+                    </div>
+                    <button class="menu-drawer-close-btn" onclick="closeMenuDrawer()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="menu-drawer-links">
+                    <a href="index.html?tab=home" class="menu-drawer-item">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
+                    <a href="index.html?tab=tasks" class="menu-drawer-item">
+                        <i class="fa-solid fa-circle-play"></i> Tasks
+                    </a>
+                    <a href="wallet.html" class="menu-drawer-item active">
+                        <i class="fa-solid fa-wallet"></i> Wallet Ledger
+                    </a>
+                    <a href="index.html?tab=referral" class="menu-drawer-item">
+                        <i class="fa-solid fa-users"></i> Referrals
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-user"></i> My Profile
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a>
+                    <a href="https://t.me/InfinityAdXSupport" target="_blank" class="menu-drawer-item">
+                        <i class="fa-solid fa-headset"></i> Help & Support
+                    </a>
+                </div>
+
+                <div class="menu-drawer-item logout-btn-action" style="margin-bottom: 20px; cursor: pointer;" onclick="closeMenuDrawer(); localStorage.removeItem('adx_logged_in'); showToast('Signing out...', 'success'); setTimeout(() => { window.location.href = 'index.html'; }, 800);">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </div>
+
+                <div class="menu-drawer-footer">
+                    <span>InfinityAdX v2.4.0</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentMethod = 'UPI';
+
+        // Filter and display transactions
+        function renderTransactionsList(filterType = 'all') {
+            const listContainer = document.getElementById('wallet-transactions-list-container');
+            if (!listContainer) return;
+
+            const transactions = getTransactions();
+            let filtered = [];
+
+            if (filterType === 'all') {
+                filtered = transactions;
+            } else if (filterType === 'deposit' || filterType === 'withdraw') {
+                filtered = transactions.filter(t => t.type === filterType);
+            } else {
+                // Filter by status (pending, approved, rejected)
+                filtered = transactions.filter(t => t.status === filterType);
+            }
+
+            if (filtered.length === 0) {
+                listContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px; color: #64748b; font-size: 0.85rem;">
+                        <i class="fa-solid fa-receipt" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                        No transactions found for this filter.
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = filtered.map(tx => {
+                const isPlus = tx.type === 'deposit' || tx.type === 'reward' || tx.type === 'referral';
+                const sign = isPlus ? '+' : '-';
+                const amtClass = isPlus ? 'plus' : 'minus';
+                let typeIcon = 'fa-arrow-down';
+                let typeName = tx.details || 'Transaction';
+
+                if (tx.type === 'withdraw') {
+                    typeIcon = 'fa-arrow-up-from-bracket';
+                } else if (tx.type === 'reward') {
+                    typeIcon = 'fa-gift';
+                }
+
+                return `
+                    <div class="transaction-card">
+                        <div class="tx-info-left">
+                            <div class="tx-icon-square ${tx.type}">
+                                <i class="fa-solid ${typeIcon}"></i>
+                            </div>
+                            <div>
+                                <div class="tx-title">${typeName}</div>
+                                <div class="tx-date">${tx.date}</div>
+                            </div>
+                        </div>
+                        <div class="tx-info-right">
+                            <div class="tx-amount ${amtClass}">${sign}₹${tx.amount.toLocaleString('en-IN')}</div>
+                            <span class="tx-status-badge ${tx.status}">${tx.status}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterTransactions(filterType) {
+            // Update active tab visual
+            const buttons = document.querySelectorAll('.filter-btn-item');
+            buttons.forEach(btn => {
+                if (btn.innerText.toLowerCase() === filterType || 
+                   (btn.innerText === 'All' && filterType === 'all') ||
+                   (btn.innerText === 'Deposits' && filterType === 'deposit') ||
+                   (btn.innerText === 'Withdrawals' && filterType === 'withdraw')) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            renderTransactionsList(filterType);
+        }
+
+        // Deposit Modal Actions
+        function openDepositModal() {
+            document.getElementById('deposit-modal-overlay').classList.add('active');
+        }
+
+        function closeDepositModal() {
+            document.getElementById('deposit-modal-overlay').classList.remove('active');
+        }
+
+        function selectDepositMethod(method) {
+            currentMethod = method;
+            
+            // Toggle visual selection cards
+            const cards = document.querySelectorAll('.deposit-method-card');
+            cards.forEach(card => {
+                const cardText = card.querySelector('.deposit-method-name').innerText;
+                const checkIcon = card.querySelector('.fa-solid.fa-circle-check, .fa-regular.fa-circle, .fa-solid.fa-circle');
+                
+                if (cardText.includes(method)) {
+                    card.classList.add('active');
+                    // Swap icon
+                    if (checkIcon) {
+                        checkIcon.className = 'fa-solid fa-circle-check';
+                        checkIcon.style.color = 'var(--primary)';
+                    }
+                } else {
+                    card.classList.remove('active');
+                    if (checkIcon) {
+                        checkIcon.className = 'fa-regular fa-circle';
+                        checkIcon.style.color = '#64748b';
+                    }
+                }
+            });
+
+            // Toggle info boxes
+            if (method === 'UPI') {
+                document.getElementById('upi-deposit-info-box').style.display = 'block';
+                document.getElementById('bank-deposit-info-box').style.display = 'none';
+                document.getElementById('reference-input-label').innerText = 'UPI UTR / Reference Transaction ID';
+                document.getElementById('deposit-reference-input').placeholder = '12-digit transaction ID';
+            } else {
+                document.getElementById('upi-deposit-info-box').style.display = 'none';
+                document.getElementById('bank-deposit-info-box').style.display = 'block';
+                document.getElementById('reference-input-label').innerText = 'Bank Transaction IMPS Reference ID';
+                document.getElementById('deposit-reference-input').placeholder = 'Enter Reference Number';
+            }
+        }
+
+        function submitDepositForm() {
+            const amt = parseFloat(document.getElementById('deposit-amount-input').value);
+            const ref = document.getElementById('deposit-reference-input').value.trim();
+
+            if (isNaN(amt) || amt < 500) {
+                showToast("Minimum deposit is ₹500", "error");
+                return;
+            }
+
+            if (ref === '') {
+                showToast("Please enter transaction Reference ID", "error");
+                return;
+            }
+
+            // Save deposit request in transaction ledger (status pending)
+            const transactions = getTransactions();
+            const txId = "TX-" + (1000 + transactions.length + 1);
+            
+            const newTx = {
+                id: txId,
+                type: "deposit",
+                amount: amt,
+                status: "pending",
+                date: new Date().toISOString().replace('T', ' ').slice(0, 16),
+                details: `${currentMethod} Deposit (Ref: ${ref})`
+            };
+
+            transactions.unshift(newTx);
+            saveTransactions(transactions);
+
+            showToast("Deposit request submitted for verification!", "success");
+            closeDepositModal();
+            renderTransactionsList('all');
+            
+            // Clear input fields
+            document.getElementById('deposit-reference-input').value = '';
+        }
+
+        // Run on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTransactionsList('all');
+
+            // Check if URL parameters have special actions (like opening deposit direct)
+            const urlParams = new URLSearchParams(window.location.search);
+            const action = urlParams.get('action');
+            if (action === 'deposit') {
+                openDepositModal();
+            } else if (action === 'history') {
+                filterTransactions('all');
+            }
+        });
+    </script>
+</body>
+</html>

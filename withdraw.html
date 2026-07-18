@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        if (localStorage.getItem('adx_logged_in') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinityAdX | Withdraw Funds</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .method-toggle-container {
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 5px;
+            margin-bottom: 20px;
+        }
+        .method-toggle-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            height: 48px;
+            border-radius: 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+        .method-toggle-btn:active {
+            transform: scale(0.97);
+        }
+        .method-toggle-btn.active {
+            background: rgba(0, 243, 255, 0.15);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Full Screen Premium Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <img class="loading-logo" src="assets/logo.svg" alt="InfinityAdX Logo">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Withdraw Portal</div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-container">
+        
+        <!-- Premium Background Gradients & Glow -->
+        <div class="bg-glow-lights">
+            <div class="glow-light-blue"></div>
+            <div class="glow-light-purple"></div>
+        </div>
+        <div id="particles-container" class="particles-container"></div>
+
+        <!-- Sticky Header Glass -->
+        <header class="header-glass" style="padding: 10px 20px;">
+            <a href="index.html?tab=home" class="header-logo-container">
+                <img class="header-logo" src="assets/logo.svg" alt="InfinityAdX Logo" style="width: 28px; height: 28px;">
+                <span class="header-title" style="font-size: 1.1rem; color: #00d2ff; background: none; -webkit-text-fill-color: initial;">Withdrawal</span>
+            </a>
+            <div class="header-actions" style="gap: 12px;">
+                <button class="header-btn" onclick="openMenuDrawer()" style="width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #94a3b8; cursor: pointer;">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a href="profile.html" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #ffaa00; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 10px rgba(255, 170, 0, 0.4);">
+                    <img id="header-profile-avatar" src="" style="width: 100%; height: 100%; object-fit: cover;" alt="Profile">
+                </a>
+            </div>
+        </header>
+
+        <main class="main-content-scroll" style="flex-grow: 1; padding: 20px; z-index: 10;">
+
+            <!-- Balance Card -->
+            <div class="balance-card-glass" style="margin-bottom: 25px; padding: 18px 24px;">
+                <h3 class="balance-title" style="margin-bottom: 4px;">Available Cashout Balance</h3>
+                <div class="balance-amount" style="font-size: 2rem;" id="current-balance-display-val">₹0.00</div>
+            </div>
+
+            <!-- Withdrawal Form Section -->
+            <div class="task-card-glass">
+                <h3 class="section-title"><i class="fa-solid fa-money-bill-transfer"></i> Place Cashout Request</h3>
+                
+                <!-- Toggle between UPI and Bank -->
+                <div class="method-toggle-container">
+                    <button id="toggle-upi-btn" class="method-toggle-btn active" onclick="switchWithdrawMethod('UPI')">
+                        <i class="fa-solid fa-qrcode"></i> UPI Transfer
+                    </button>
+                    <button id="toggle-bank-btn" class="method-toggle-btn" onclick="switchWithdrawMethod('Bank')">
+                        <i class="fa-solid fa-building-columns"></i> Bank Account
+                    </button>
+                </div>
+
+                <!-- Input: Amount -->
+                <div class="form-group-item">
+                    <label class="form-label-title" for="withdraw-amount-input">Withdrawal Amount (₹)</label>
+                    <input type="number" id="withdraw-amount-input" class="form-input-field" placeholder="Minimum ₹500">
+                    <div style="display: flex; gap: 8px; margin-top: 8px;">
+                        <button class="filter-btn-item" onclick="setWithdrawAmount(500)">₹500</button>
+                        <button class="filter-btn-item" onclick="setWithdrawAmount(2000)">₹2,000</button>
+                        <button class="filter-btn-item" onclick="setWithdrawAmount(5000)">₹5,000</button>
+                        <button class="filter-btn-item" onclick="setWithdrawAmount('max')">Max Balance</button>
+                    </div>
+                </div>
+
+                <!-- UPI Input Section -->
+                <div id="upi-withdraw-form-fields" style="display: block;">
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="withdraw-upi-input">UPI ID / VPA</label>
+                        <input type="text" id="withdraw-upi-input" class="form-input-field" placeholder="example@upi">
+                        <div class="form-input-note">Make sure the UPI address is active and correct.</div>
+                    </div>
+                </div>
+
+                <!-- Bank Input Section -->
+                <div id="bank-withdraw-form-fields" style="display: none;">
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="withdraw-bank-holder">Account Holder Name</label>
+                        <input type="text" id="withdraw-bank-holder" class="form-input-field" placeholder="Full name as in passbook">
+                    </div>
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="withdraw-bank-name">Bank Name</label>
+                        <input type="text" id="withdraw-bank-name" class="form-input-field" placeholder="e.g. ICICI Bank, SBI">
+                    </div>
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="withdraw-bank-acc">Account Number</label>
+                        <input type="text" id="withdraw-bank-acc" class="form-input-field" placeholder="Enter bank account number">
+                    </div>
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="withdraw-bank-ifsc">IFSC Code</label>
+                        <input type="text" id="withdraw-bank-ifsc" class="form-input-field" placeholder="11-digit IFSC code">
+                    </div>
+                </div>
+
+                <div style="margin: 20px 0 25px 0;">
+                    <button class="primary-action-btn" onclick="submitWithdrawalRequest()">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Withdrawal Request
+                    </button>
+                </div>
+
+                <div class="form-input-note" style="text-align: center;">
+                    <i class="fa-solid fa-shield-halved"></i> All payouts are processed securely. Normal clearance time is 2-4 hours.
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Hamburger Menu Drawer Overlay & Panel -->
+        <div id="menu-drawer" class="menu-drawer-overlay" onclick="closeMenuDrawer()">
+            <div class="menu-drawer-panel" onclick="event.stopPropagation()">
+                <div class="menu-drawer-header">
+                    <div class="menu-drawer-brand">
+                        <img src="assets/logo.svg" alt="Logo" style="width: 24px; height: 24px;">
+                        <span>InfinityAdX Menu</span>
+                    </div>
+                    <button class="menu-drawer-close-btn" onclick="closeMenuDrawer()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="menu-drawer-links">
+                    <a href="index.html?tab=home" class="menu-drawer-item">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
+                    <a href="index.html?tab=tasks" class="menu-drawer-item">
+                        <i class="fa-solid fa-circle-play"></i> Tasks
+                    </a>
+                    <a href="wallet.html" class="menu-drawer-item active">
+                        <i class="fa-solid fa-wallet"></i> Wallet Ledger
+                    </a>
+                    <a href="index.html?tab=referral" class="menu-drawer-item">
+                        <i class="fa-solid fa-users"></i> Referrals
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-user"></i> My Profile
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a>
+                    <a href="https://t.me/InfinityAdXSupport" target="_blank" class="menu-drawer-item">
+                        <i class="fa-solid fa-headset"></i> Help & Support
+                    </a>
+                </div>
+
+                <div class="menu-drawer-item logout-btn-action" style="margin-bottom: 20px; cursor: pointer;" onclick="closeMenuDrawer(); localStorage.removeItem('adx_logged_in'); showToast('Signing out...', 'success'); setTimeout(() => { window.location.href = 'index.html'; }, 800);">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </div>
+
+                <div class="menu-drawer-footer">
+                    <span>InfinityAdX v2.4.0</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentMethod = 'UPI';
+
+        function switchWithdrawMethod(method) {
+            currentMethod = method;
+
+            const upiBtn = document.getElementById('toggle-upi-btn');
+            const bankBtn = document.getElementById('toggle-bank-btn');
+            const upiFields = document.getElementById('upi-withdraw-form-fields');
+            const bankFields = document.getElementById('bank-withdraw-form-fields');
+
+            if (method === 'UPI') {
+                upiBtn.classList.add('active');
+                bankBtn.classList.remove('active');
+                upiFields.style.display = 'block';
+                bankFields.style.display = 'none';
+            } else {
+                bankBtn.classList.add('active');
+                upiBtn.classList.remove('active');
+                bankFields.style.display = 'block';
+                upiFields.style.display = 'none';
+            }
+        }
+
+        function setWithdrawAmount(amount) {
+            const input = document.getElementById('withdraw-amount-input');
+            const user = getUserData();
+
+            if (amount === 'max') {
+                input.value = Math.floor(user.balance);
+            } else {
+                input.value = amount;
+            }
+        }
+
+        function submitWithdrawalRequest() {
+            const user = getUserData();
+            const amt = parseFloat(document.getElementById('withdraw-amount-input').value);
+
+            if (isNaN(amt) || amt < 500) {
+                showToast("Minimum withdrawal is ₹500", "error");
+                return;
+            }
+
+            if (amt > user.balance) {
+                showToast("Insufficient account balance!", "error");
+                return;
+            }
+
+            let detailsStr = '';
+
+            if (currentMethod === 'UPI') {
+                const upi = document.getElementById('withdraw-upi-input').value.trim();
+                if (upi === '') {
+                    showToast("Please enter your UPI ID", "error");
+                    return;
+                }
+                detailsStr = `Withdrawal to UPI (${upi})`;
+            } else {
+                const holder = document.getElementById('withdraw-bank-holder').value.trim();
+                const bank = document.getElementById('withdraw-bank-name').value.trim();
+                const acc = document.getElementById('withdraw-bank-acc').value.trim();
+                const ifsc = document.getElementById('withdraw-bank-ifsc').value.trim();
+
+                if (holder === '' || bank === '' || acc === '' || ifsc === '') {
+                    showToast("Please fill all bank details", "error");
+                    return;
+                }
+                detailsStr = `Withdrawal to ${bank} (A/C: ...${acc.slice(-4)})`;
+            }
+
+            // Deduct from balance
+            user.balance -= amt;
+            saveUserData(user);
+
+            // Log pending transaction record
+            const transactions = getTransactions();
+            const txId = "TX-" + (1000 + transactions.length + 1);
+
+            const newTx = {
+                id: txId,
+                type: "withdraw",
+                amount: amt,
+                status: "pending",
+                date: new Date().toISOString().replace('T', ' ').slice(0, 16),
+                details: detailsStr
+            };
+
+            transactions.unshift(newTx);
+            saveTransactions(transactions);
+
+            showToast("Withdrawal request placed successfully!", "success");
+            
+            // Update display
+            updateBalanceDisplay();
+            document.getElementById('withdraw-amount-input').value = '';
+            
+            // Redirect to wallet page after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'wallet.html';
+            }, 1800);
+        }
+
+        // Pre-fill fields from user profile database
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getUserData();
+            
+            // Pre-fill UPI
+            if (user.upi) {
+                document.getElementById('withdraw-upi-input').value = user.upi;
+            }
+
+            // Pre-fill Bank details
+            if (user.bank) {
+                document.getElementById('withdraw-bank-holder').value = user.bank.holder || '';
+                document.getElementById('withdraw-bank-name').value = user.bank.bankName || '';
+                document.getElementById('withdraw-bank-acc').value = user.bank.account || '';
+                document.getElementById('withdraw-bank-ifsc').value = user.bank.ifsc || '';
+            }
+        });
+    </script>
+</body>
+</html>

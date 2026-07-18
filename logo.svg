@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="100%" height="100%">
+  <defs>
+    <!-- Metallic Cyan Gradient -->
+    <linearGradient id="cyan-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f3ff" />
+      <stop offset="50%" stop-color="#0088cc" />
+      <stop offset="100%" stop-color="#004466" />
+    </linearGradient>
+    
+    <!-- Metallic Silver Gradient -->
+    <linearGradient id="silver-glow" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#d1d5db" />
+      <stop offset="70%" stop-color="#4b5563" />
+      <stop offset="100%" stop-color="#1f2937" />
+    </linearGradient>
+    
+    <!-- Glow Filter -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Deep Shadow Filter -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#shadow)">
+    <!-- Cyan Part of Infinity Loop (Left and bottom curves, leading to the arrow) -->
+    <path d="M 330 400 
+             C 240 490, 160 480, 160 400 
+             C 160 320, 240 310, 330 400 
+             C 380 450, 430 500, 480 500
+             C 560 500, 620 450, 640 400" 
+          fill="none" stroke="url(#cyan-glow)" stroke-width="65" stroke-linecap="round" />
+
+    <!-- Silver Part of Infinity Loop (Right curves wrapping under and through the middle) -->
+    <path d="M 640 400
+             C 660 360, 650 310, 580 300
+             C 500 290, 430 350, 360 420
+             C 300 480, 240 500, 200 480" 
+          fill="none" stroke="url(#silver-glow)" stroke-width="55" stroke-linecap="round" />
+
+    <!-- Arrow Head pointing up-right, connected to the cyan loop extension -->
+    <path d="M 480 500
+             C 540 500, 600 450, 660 370
+             L 710 300
+             L 600 290
+             M 710 300
+             L 700 410" 
+          fill="none" stroke="url(#cyan-glow)" stroke-width="65" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Arrow Tip Fill -->
+    <polygon points="710,300 600,270 680,240" fill="url(#cyan-glow)" filter="url(#glow)" />
+    
+    <!-- Clean Overlay to merge paths seamlessly -->
+    <path d="M 320 390 C 350 420, 395 465, 430 500" fill="none" stroke="url(#cyan-glow)" stroke-width="65" stroke-linecap="round" />
+  </g>
+</svg>

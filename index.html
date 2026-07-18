@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinityAdX | Affiliate Earning Dashboard</title>
+    <!-- CSS Link -->
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Full Screen Premium Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <img class="loading-logo" src="assets/logo.svg" alt="InfinityAdX Logo">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">InfinityAdX</div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- PART 1: PUBLIC LANDING PAGE (Visible when not logged in) -->
+    <div id="landing-page-view" class="public-landing-view" style="display: none;">
+        <!-- Header -->
+        <header class="public-header">
+            <div class="public-header-container">
+                <a href="#" class="public-logo">
+                    <img src="assets/logo.svg" alt="Logo">
+                    <span>InfinityAdX</span>
+                </a>
+                <nav class="public-nav">
+                    <a href="#hero">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#features">Features</a>
+                    <a href="#packages">Packages</a>
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#testimonials">Testimonials</a>
+                    <a href="#faq">FAQ</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="public-actions">
+                    <button class="public-cta-btn blue-btn" onclick="showLoginView()">Login <i class="fa-solid fa-arrow-right-to-bracket"></i></button>
+                    <button class="public-cta-btn gold-btn" onclick="showRegisterView()">Register <i class="fa-solid fa-user-plus"></i></button>
+                    <!-- Mobile Hamburger -->
+                    <button class="public-mobile-menu-btn" onclick="togglePublicMobileMenu()"><i class="fa-solid fa-bars"></i></button>
+                </div>
+            </div>
+            <!-- Mobile Navigation Panel -->
+            <div id="public-mobile-nav-panel" class="public-mobile-nav">
+                <a href="#hero" onclick="togglePublicMobileMenu()">Home</a>
+                <a href="#about" onclick="togglePublicMobileMenu()">About</a>
+                <a href="#features" onclick="togglePublicMobileMenu()">Features</a>
+                <a href="#packages" onclick="togglePublicMobileMenu()">Packages</a>
+                <a href="#how-it-works" onclick="togglePublicMobileMenu()">How It Works</a>
+                <a href="#testimonials" onclick="togglePublicMobileMenu()">Testimonials</a>
+                <a href="#faq" onclick="togglePublicMobileMenu()">FAQ</a>
+                <a href="#contact" onclick="togglePublicMobileMenu()">Contact</a>
+                <div style="display: flex; gap: 10px; margin-top: 15px; width: 100%;">
+                    <button class="public-cta-btn blue-btn" onclick="togglePublicMobileMenu(); showLoginView()" style="flex: 1; justify-content: center;">Login</button>
+                    <button class="public-cta-btn gold-btn" onclick="togglePublicMobileMenu(); showRegisterView()" style="flex: 1; justify-content: center;">Register</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="hero" class="landing-section hero-section">
+            <div class="landing-container hero-grid">
+                <div class="hero-text-content">
+                    <h1 class="hero-title">Earn More With <br><span class="highlight-gold-gradient">InfinityAdX</span></h1>
+                    <p class="hero-slogan-desc">Build Passive Income Through Affiliate Marketing & Digital Learning.</p>
+                    <p class="hero-desc">Join thousands of users earning through referrals, premium courses, digital skills and smart affiliate marketing.</p>
+                    <div class="hero-actions">
+                        <button class="gold-cta-btn" onclick="showRegisterView()">Start Earning <i class="fa-solid fa-angles-right"></i></button>
+                        <button class="outline-cta-btn" onclick="showLoginView()">Watch Demo <i class="fa-solid fa-circle-play" style="margin-left: 6px;"></i></button>
+                    </div>
+                </div>
+                <div class="hero-image-container">
+                    <!-- Interactive 3D CSS Hologram Dashboard -->
+                    <div class="hologram-dashboard-container">
+                        <div class="hologram-scanner-line"></div>
+                        <div class="hologram-grid-overlay"></div>
+                        <div class="hologram-base"></div>
+                        
+                        <!-- Floating Glass Metric Cards -->
+                        <div class="hologram-card card-earnings floating-card-1">
+                            <div class="card-glow"></div>
+                            <span class="card-label">Weekly Earnings</span>
+                            <span class="card-value">₹12,450</span>
+                            <div class="mini-chart">
+                                <svg viewBox="0 0 120 35" width="100%" height="35">
+                                    <path d="M0,30 L15,22 L30,28 L45,15 L60,25 L75,10 L90,18 L105,5 L120,2" fill="none" stroke="#FFD54A" stroke-width="2.5" stroke-linecap="round" />
+                                    <path d="M0,30 L15,22 L30,28 L45,15 L60,25 L75,10 L90,18 L105,5 L120,2 L120,35 L0,35 Z" fill="url(#blue-grad-glow)" opacity="0.15" />
+                                    <defs>
+                                        <linearGradient id="blue-grad-glow" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#FFD54A" />
+                                            <stop offset="100%" stop-color="#FFD54A" stop-opacity="0" />
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="hologram-card card-network floating-card-2">
+                            <div class="card-glow"></div>
+                            <span class="card-label">Analytics Node</span>
+                            <span class="card-value">Referrals</span>
+                            <div class="network-nodes">
+                                <svg viewBox="0 0 100 40" width="100%" height="40">
+                                    <line x1="20" y1="20" x2="50" y2="10" stroke="rgba(30, 144, 255, 0.4)" stroke-width="1.5" />
+                                    <line x1="50" y1="10" x2="80" y2="30" stroke="rgba(255, 213, 74, 0.4)" stroke-width="1.5" />
+                                    <line x1="20" y1="20" x2="80" y2="30" stroke="rgba(255, 255, 255, 0.15)" stroke-dasharray="3,3" stroke-width="1" />
+                                    <circle cx="20" cy="20" r="4.5" fill="#1E90FF" />
+                                    <circle cx="50" cy="10" r="5.5" fill="#FFD54A" />
+                                    <circle cx="80" cy="30" r="4" fill="#9d4edd" />
+                                </svg>
+                            </div>
+                        </div>
+                        
+                        <div class="hologram-card card-commission floating-card-3">
+                            <div class="card-glow"></div>
+                            <span class="card-label">Commission Rate</span>
+                            <span class="card-value">+15%</span>
+                            <span class="card-sub">Direct Multipliers</span>
+                        </div>
+                        
+                        <!-- Rotating 3D Hologram Centerpiece -->
+                        <div class="hologram-globe-wrap">
+                            <div class="hologram-globe-ring-1"></div>
+                            <div class="hologram-globe-ring-2"></div>
+                            <div class="hologram-globe-core"></div>
+                        </div>
+                        
+                        <!-- Floating Glowing Coins -->
+                        <div class="floating-coin coin-1"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="floating-coin coin-2"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="floating-coin coin-3"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Stats Section -->
+        <section class="landing-section stats-section">
+            <div class="landing-container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-members">50,000+</div>
+                        <div class="stat-label">Active Members</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-commission">₹10 Crore+</div>
+                        <div class="stat-label">Paid Commission</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-campaigns">100+</div>
+                        <div class="stat-label">Affiliate Campaigns</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num" id="stat-uptime">99.9%</div>
+                        <div class="stat-label">Uptime SLA</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="landing-section about-section">
+            <div class="landing-container about-grid">
+                <div class="about-image-wrapper">
+                    <!-- Glass Showcase Mockup Container -->
+                    <div class="about-showcase-glass-card">
+                        <div class="showcase-header">
+                            <div class="showcase-dot dot-red"></div>
+                            <div class="showcase-dot dot-yellow"></div>
+                            <div class="showcase-dot dot-green"></div>
+                        </div>
+                        <div class="showcase-body">
+                            <div class="showcase-metric-box">
+                                <span class="metric-title">Instant Wallet Ledger</span>
+                                <span class="metric-num">₹4,500.00</span>
+                            </div>
+                            <div class="showcase-chart-bar">
+                                <div class="chart-progress" style="width: 85%;"></div>
+                            </div>
+                            <ul class="showcase-list">
+                                <li><i class="fa-solid fa-circle-check text-gold"></i> Fast Bank Settlements</li>
+                                <li><i class="fa-solid fa-circle-check text-gold"></i> Live Affiliate Referral Sync</li>
+                                <li><i class="fa-solid fa-circle-check text-gold"></i> 2-Tier Matrix Income</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-text-content">
+                    <h2 class="section-heading">India's Next-Generation Affiliate Platform</h2>
+                    <p class="about-desc">InfinityAdX is India's next-generation Affiliate Marketing and Digital Learning Platform where anyone can earn through referrals while upgrading their skills.</p>
+                    <p class="about-desc">We combine high-value education packages with automated network rewards. With our double-cascade delta calculation logic, you get compensated instantly without delays or processing holds.</p>
+                    <div class="about-glass-cards-grid">
+                        <div class="about-glass-card-item">
+                            <i class="fa-solid fa-shield-halved text-gold"></i>
+                            <div>
+                                <h4>100% Legit & Secured</h4>
+                                <p>Encrypted data vaults protecting your wallet payouts.</p>
+                            </div>
+                        </div>
+                        <div class="about-glass-card-item">
+                            <i class="fa-solid fa-graduation-cap text-gold"></i>
+                            <div>
+                                <h4>Upskilling Materials</h4>
+                                <p>Access learning contents from top industry experts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="landing-section features-section">
+            <div class="landing-container">
+                <div class="section-title-center">
+                    <h2 class="section-heading text-center">Engineered For High Growth</h2>
+                    <p class="section-subtitle text-center">Unleash the full potential of our modern SaaS affiliate stack.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-users-viewfinder"></i></div>
+                        <h3>Referral System</h3>
+                        <p>Track direct and indirect joins with automated multi-tier commission link generation.</p>
+                    </div>
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-bolt-lightning"></i></div>
+                        <h3>Instant Commission</h3>
+                        <p>No waiting cycles. Earnings reflect in your balance seconds after referral completes purchase.</p>
+                    </div>
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-wallet"></i></div>
+                        <h3>Secure Wallet</h3>
+                        <p>A fully integrated wallet ledger showing pending credits, approvals and historical settlements.</p>
+                    </div>
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-chart-line"></i></div>
+                        <h3>Premium Dashboard</h3>
+                        <p>Glassmorphic interface showing live charts, package multipliers and status summaries.</p>
+                    </div>
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h3>Real-Time Analytics</h3>
+                        <p>In-depth views of daily performance, visitor statistics, click rates, and conversions.</p>
+                    </div>
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-money-bill-transfer"></i></div>
+                        <h3>Fast Withdrawals</h3>
+                        <p>Submit single-tap payouts direct to UPI or bank accounts with automated validation checks.</p>
+                    </div>
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-users-gear"></i></div>
+                        <h3>Affiliate Tracking</h3>
+                        <p>Deep-link generation with embedded tracking parameters to optimize external ad spend.</p>
+                    </div>
+                    <div class="feature-glass-card">
+                        <div class="feature-icon-box"><i class="fa-solid fa-headset"></i></div>
+                        <h3>24x7 Support</h3>
+                        <p>Access our team directly via WhatsApp, Telegram, or priority tickets whenever you need help.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Packages Section -->
+        <section id="packages" class="landing-section packages-section">
+            <div class="landing-container">
+                <div class="section-title-center">
+                    <h2 class="section-heading text-center">Premium Membership Packages</h2>
+                    <p class="section-subtitle text-center">Select a tier to unlock learning models and passive income loops.</p>
+                </div>
+                <div class="packages-grid">
+                    <!-- Silver Package -->
+                    <div class="pub-package-card silver-glow">
+                        <div class="pub-package-img-container">
+                            <img src="assets/silver_pkg.jpg" alt="Silver Package">
+                        </div>
+                        <div class="pub-package-header">
+                            <h3>Silver Package</h3>
+                            <div class="price">₹999 <span class="validity">/ Lifetime</span></div>
+                        </div>
+                        <div class="pub-package-body">
+                            <p class="package-desc-text">Premium silver tier with entry-level learning courses and standard task rates.</p>
+                            <ul class="package-features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Basic Affiliate License</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 5 Daily Ad Tasks</li>
+                                <li><i class="fa-solid fa-circle-check"></i> ₹50 Daily Tasks Income</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Email Support</li>
+                            </ul>
+                            <button class="package-buy-btn" onclick="showLoginView()">Join Now <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Gold Package -->
+                    <div class="pub-package-card gold-glow popular">
+                        <div class="package-badge-popular">MOST POPULAR</div>
+                        <div class="pub-package-img-container">
+                            <img src="assets/gold_pkg.jpg" alt="Gold Package">
+                        </div>
+                        <div class="pub-package-header">
+                            <h3 class="highlight-gold-text">Gold Package</h3>
+                            <div class="price">₹1,999 <span class="validity">/ Lifetime</span></div>
+                        </div>
+                        <div class="pub-package-body">
+                            <p class="package-desc-text">Luxury gold package featuring advanced marketing guidelines and priority task rates.</p>
+                            <ul class="package-features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Standard Affiliate License</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 10 Daily Ad Tasks</li>
+                                <li><i class="fa-solid fa-circle-check"></i> ₹100 Daily Tasks Income</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Priority Support Desk</li>
+                            </ul>
+                            <button class="package-buy-btn gold-button" onclick="showLoginView()">Join Now <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Diamond Package -->
+                    <div class="pub-package-card diamond-glow">
+                        <div class="pub-package-img-container">
+                            <img src="assets/diamond_pkg.jpg" alt="Diamond Package">
+                        </div>
+                        <div class="pub-package-header">
+                            <h3 class="highlight-blue-text">Diamond Package</h3>
+                            <div class="price">₹4,999 <span class="validity">/ Lifetime</span></div>
+                        </div>
+                        <div class="pub-package-body">
+                            <p class="package-desc-text">Pro level crystal package featuring elite multi-tier passive commissions and managers.</p>
+                            <ul class="package-features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> Elite Affiliate License</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 15 Daily Ad Tasks</li>
+                                <li><i class="fa-solid fa-circle-check"></i> ₹200 Daily Tasks Income</li>
+                                <li><i class="fa-solid fa-circle-check"></i> 2-Tier Referral Commissions</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Personal Manager Channels</li>
+                            </ul>
+                            <button class="package-buy-btn" onclick="showLoginView()">Join Now <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Platinum Package -->
+                    <div class="pub-package-card platinum-glow">
+                        <div class="pub-package-img-container">
+                            <img src="assets/platinum_pkg.jpg" alt="Platinum Package">
+                        </div>
+                        <div class="pub-package-header">
+                            <h3>Platinum Package</h3>
+                            <div class="price">₹9,999 <span class="validity">/ Lifetime</span></div>
+                        </div>
+                        <div class="pub-package-body">
+                            <p class="package-desc-text">VIP metadata license tier with uncapped commission multipliers and mentorship.</p>
+                            <ul class="package-features-list">
+                                <li><i class="fa-solid fa-circle-check"></i> VIP Affiliate License</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Unlimited Daily Ad Tasks</li>
+                                <li><i class="fa-solid fa-circle-check"></i> Max Earning Commission Rates</li>
+                                <li><i class="fa-solid fa-circle-check"></i> VIP WhatsApp Mastermind</li>
+                            </ul>
+                            <button class="package-buy-btn" onclick="showLoginView()">Join Now <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section (Timeline) -->
+        <section id="how-it-works" class="landing-section timeline-section">
+            <div class="landing-container">
+                <div class="section-title-center">
+                    <h2 class="section-heading text-center">How It Works</h2>
+                    <p class="section-subtitle text-center">Five simple steps to start your passive income journey.</p>
+                </div>
+                
+                <!-- Beautiful Chronological Timeline -->
+                <div class="timeline-container">
+                    <div class="timeline-glowing-track">
+                        <div class="timeline-glow-fill" id="timeline-indicator-glow"></div>
+                    </div>
+                    
+                    <div class="timeline-node-step" style="--step-num: 1;">
+                        <div class="timeline-node-bullet">1</div>
+                        <div class="timeline-node-content">
+                            <h3>Step 1: Register</h3>
+                            <p>Create a secure profile on our dashboard, validating your email and linking your referral details.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-node-step" style="--step-num: 2;">
+                        <div class="timeline-node-bullet">2</div>
+                        <div class="timeline-node-content">
+                            <h3>Step 2: Buy Package</h3>
+                            <p>Choose an upskilling package (Silver, Gold, Diamond, Platinum) to activate task loops and affiliate multipliers.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-node-step" style="--step-num: 3;">
+                        <div class="timeline-node-bullet">3</div>
+                        <div class="timeline-node-content">
+                            <h3>Step 3: Share Referral Link</h3>
+                            <p>Use your dashboard referral link to invite partners via WhatsApp, Telegram, or social marketing campaigns.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-node-step" style="--step-num: 4;">
+                        <div class="timeline-node-bullet">4</div>
+                        <div class="timeline-node-content">
+                            <h3>Step 4: Earn Commission</h3>
+                            <p>Observe instantaneous commission postings and watch ads daily to generate task rewards.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-node-step" style="--step-num: 5;">
+                        <div class="timeline-node-bullet">5</div>
+                        <div class="timeline-node-content">
+                            <h3>Step 5: Withdraw Money</h3>
+                            <p>Submit a payout request to have your wallet balance transferred directly into your Bank or UPI account.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Earning Feed Section -->
+        <section class="landing-section live-feed-section">
+            <div class="landing-container">
+                <div class="section-title-center">
+                    <h2 class="section-heading text-center">Live Platform Feed</h2>
+                    <p class="section-subtitle text-center">Real-time registrations and withdrawals taking place across India.</p>
+                </div>
+            </div>
+            <!-- Horizontal Auto-Scrolling Marquee Container -->
+            <div class="live-feed-marquee-wrapper">
+                <div class="marquee-track" id="live-earnings-marquee-track">
+                    <!-- Cards will be dynamically generated and duplicated by JS to run infinitely -->
+                    <div class="marquee-item card-withdrawal">
+                        <span class="type-badge withdrawal">Withdrawal</span>
+                        <div class="item-details">
+                            <span class="user-name">Aarav K. (AdX-8312)</span>
+                            <span class="payout-amt">Withdrew ₹15,400</span>
+                        </div>
+                        <span class="time-stamp">Just now</span>
+                    </div>
+                    <div class="marquee-item card-registration">
+                        <span class="type-badge join">New Join</span>
+                        <div class="item-details">
+                            <span class="user-name">Priya S. (AdX-5110)</span>
+                            <span class="payout-amt">Bought Gold Package</span>
+                        </div>
+                        <span class="time-stamp">1m ago</span>
+                    </div>
+                    <div class="marquee-item card-earnings-feed">
+                        <span class="type-badge income">Earnings</span>
+                        <div class="item-details">
+                            <span class="user-name">Arman (AdX-4441)</span>
+                            <span class="payout-amt">Earned ₹2,500</span>
+                        </div>
+                        <span class="time-stamp">3m ago</span>
+                    </div>
+                    <div class="marquee-item card-withdrawal">
+                        <span class="type-badge withdrawal">Withdrawal</span>
+                        <div class="item-details">
+                            <span class="user-name">Rohan D. (AdX-1209)</span>
+                            <span class="payout-amt">Withdrew ₹8,000</span>
+                        </div>
+                        <span class="time-stamp">5m ago</span>
+                    </div>
+                    <div class="marquee-item card-registration">
+                        <span class="type-badge join">New Join</span>
+                        <div class="item-details">
+                            <span class="user-name">Kunal M. (AdX-3420)</span>
+                            <span class="payout-amt">Bought Diamond Package</span>
+                        </div>
+                        <span class="time-stamp">8m ago</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="landing-section testimonials-section">
+            <div class="landing-container">
+                <div class="section-title-center">
+                    <h2 class="section-heading text-center">What Our Affiliates Say</h2>
+                    <p class="section-subtitle text-center">Real stories from real users achieving financial independence.</p>
+                </div>
+                <!-- Sliding Testimonials Grid -->
+                <div class="testimonials-slider-container">
+                    <div class="testimonials-slider-track" id="testimonial-slide-track">
+                        <div class="testimonial-glass-card active">
+                            <div class="testimonial-stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="testimonial-quote">"InfinityAdX completely transformed my view on passive income. The 2-Tier referral loop lets me build earnings effortlessly while learning actual digital marketing strategies. Earning ₹93,000 as a student was something I never thought possible!"</p>
+                            <div class="testimonial-user">
+                                <div class="user-avatar-circle">P</div>
+                                <div>
+                                    <h4>Pooja Mistry</h4>
+                                    <span>Business Executive</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-glass-card">
+                            <div class="testimonial-stars">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="testimonial-quote">"The automated withdrawals are the highlight of this app. I request a settlement, and within minutes, the funds appear in my bank account. Best affiliate support desk in India!"</p>
+                            <div class="testimonial-user">
+                                <div class="user-avatar-circle" style="background:#1E90FF">R</div>
+                                <div>
+                                    <h4>Ravi Sharma</h4>
+                                    <span>Freelancer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Carousel Indicators -->
+                    <div class="carousel-indicators">
+                        <span class="indicator-dot active" onclick="switchTestimonial(0)"></span>
+                        <span class="indicator-dot" onclick="switchTestimonial(1)"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="landing-section faq-section">
+            <div class="landing-container" style="max-width: 800px;">
+                <div class="section-title-center">
+                    <h2 class="section-heading text-center">Frequently Asked Questions</h2>
+                    <p class="section-subtitle text-center">Quick answers to clear all your doubts.</p>
+                </div>
+                <div class="faq-accordion">
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>What is InfinityAdX?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>InfinityAdX is India's leading Ed-tech and affiliate monetization platform. We allow users to buy digital learning packages, complete pocket-money tasks, and run direct multi-tier affiliate referral campaigns to generate passive commission channels.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Is the registration free?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>You can create a basic profile for free. To activate the daily task engines and affiliate commission links, you need to acquire one of our premium educational packages (Silver, Gold, Diamond, or Platinum).</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>Are withdrawal payouts instant?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes. Payout transfers are validated automatically by our server and settled directly to your bank account or UPI link, typically within minutes of submitting the transaction from your dashboard.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question" onclick="toggleFaq(this)">
+                            <span>What are direct and sub-referral commissions?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Direct commission is what you receive when someone registers using your personal referral link. Sub-referral commission is passive income generated when those referred users invite new members to the platform.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="landing-section contact-section">
+            <div class="landing-container contact-grid">
+                <div class="contact-info">
+                    <h2 class="section-heading">Get In Touch</h2>
+                    <p class="contact-desc">Have questions about registrations or corporate sponsorships? Drop us a line.</p>
+                    <p class="contact-detail-row"><i class="fa-solid fa-map-location-dot"></i> Dwarka Sector 12, New Delhi, India</p>
+                    <p class="contact-detail-row"><i class="fa-solid fa-envelope"></i> support@infinityadx.com</p>
+                    <p class="contact-detail-row"><i class="fa-solid fa-phone"></i> +91 7303119242, +91 8789259218</p>
+                </div>
+                <div class="contact-form-container">
+                    <form onsubmit="event.preventDefault(); showToast('Message sent successfully!', 'success'); this.reset();">
+                        <div class="form-group-item">
+                            <label class="form-label-title">Full Name</label>
+                            <input type="text" class="form-input-field" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group-item">
+                            <label class="form-label-title">Email Address</label>
+                            <input type="email" class="form-input-field" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group-item">
+                            <label class="form-label-title">Your Query</label>
+                            <textarea class="form-input-field" placeholder="Enter your message" style="height: 100px; resize: none;" required></textarea>
+                        </div>
+                        <button type="submit" class="gold-cta-btn" style="width: 100%; border: none; margin-top: 15px;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Pre-Footer Section -->
+        <section class="landing-section cta-section">
+            <div class="landing-container cta-box-glass">
+                <div class="cta-glow-circle"></div>
+                <h2>Ready To Start Earning?</h2>
+                <p>Join InfinityAdX Today and build your path to digital freedom.</p>
+                <button class="gold-cta-btn" onclick="showRegisterView()">Create Free Account <i class="fa-solid fa-user-plus" style="margin-left: 8px;"></i></button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="public-footer">
+            <div class="landing-container footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <img src="assets/logo.svg" alt="Logo">
+                        <span>InfinityAdX</span>
+                    </div>
+                    <p>"Join a next-generation e-learning platform designed to help students and professionals grow faster with practical learning experiences."</p>
+                    <div class="footer-socials">
+                        <a href="https://t.me/InfinityAdXSupport" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="https://t.me/InfinityAdXSupport" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://t.me/InfinityAdXSupport" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#hero">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#features">Features</a>
+                    <a href="#packages">Packages</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Legal Policies</h4>
+                    <a href="#" onclick="showToast('Privacy Policy details', 'success')">Privacy Policy</a>
+                    <a href="#" onclick="showToast('Terms of service details', 'success')">Terms & Conditions</a>
+                    <a href="#" onclick="showToast('Government Registration verification info', 'success')">Risk Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 InfinityAdX. All Rights Reserved. Redesigned Premium SaaS platform.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- LOGIN PAGE VIEW -->
+    <div id="login-page-view" class="public-login-view" style="display: none;">
+        <div class="login-card-glass">
+            <div class="login-card-header">
+                <img src="assets/logo.svg" alt="Logo" style="width: 45px; height: 45px; margin-bottom: 10px;">
+                <h2>InfinityAdX Login</h2>
+                <p>Enter your credentials to access your dashboard</p>
+            </div>
+            <form onsubmit="event.preventDefault(); processLoginSubmit();">
+                <div class="form-group-item" style="margin-bottom: 15px;">
+                    <label class="form-label-title" for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-input-field" placeholder="arman@gmail" required>
+                </div>
+                <div class="form-group-item" style="margin-bottom: 15px;">
+                    <label class="form-label-title" for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-input-field" placeholder="••••••••" required>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 0.8rem; color: #cbd5e1;">
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="login-remember" style="accent-color: #ffd700;"> Remember Me
+                    </label>
+                    <a href="#" onclick="showToast('Password reset link sent to your email!', 'success')" style="color: #ffd700; text-decoration: none;">Forgot Password?</a>
+                </div>
+                <button type="submit" class="gold-cta-btn" id="login-submit-btn" style="width: 100%; border: none; margin-bottom: 12px;">Sign In</button>
+                <button type="button" class="outline-cta-btn" onclick="showLandingView()" style="width: 100%; margin-bottom: 15px;">Back to Home</button>
+                <p style="text-align: center; font-size: 0.82rem; color: #cbd5e1;">Don't have an account? <a href="#" onclick="showRegisterView()" style="color: #ffd700; font-weight: 600; text-decoration: none;">Register</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- REGISTER PAGE VIEW -->
+    <div id="register-page-view" class="public-login-view" style="display: none;">
+        <div class="login-card-glass" style="max-width: 480px;">
+            <div class="login-card-header">
+                <img src="assets/logo.svg" alt="Logo" style="width: 45px; height: 45px; margin-bottom: 10px;">
+                <h2>Create Account</h2>
+                <p>Join InfinityAdX and start earning daily</p>
+            </div>
+            <form onsubmit="event.preventDefault(); processRegisterSubmit();">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="reg-name">Full Name</label>
+                        <input type="text" id="reg-name" class="form-input-field" placeholder="Arman Khan" required>
+                    </div>
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="reg-phone">Phone Number</label>
+                        <input type="tel" id="reg-phone" class="form-input-field" placeholder="9876543210" required>
+                    </div>
+                </div>
+                <div class="form-group-item" style="margin-bottom: 12px;">
+                    <label class="form-label-title" for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" class="form-input-field" placeholder="arman@gmail" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="reg-password">Password</label>
+                        <input type="password" id="reg-password" class="form-input-field" placeholder="••••••••" required>
+                    </div>
+                    <div class="form-group-item">
+                        <label class="form-label-title" for="reg-confirm">Confirm Password</label>
+                        <input type="password" id="reg-confirm" class="form-input-field" placeholder="••••••••" required>
+                    </div>
+                </div>
+                <div class="form-group-item" style="margin-bottom: 20px;">
+                    <label class="form-label-title" for="reg-ref">Referral Code (Optional)</label>
+                    <input type="text" id="reg-ref" class="form-input-field" placeholder="e.g. AdX-1234">
+                </div>
+                <button type="submit" class="gold-cta-btn" id="reg-submit-btn" style="width: 100%; border: none; margin-bottom: 12px;">Register Now</button>
+                <p style="text-align: center; font-size: 0.82rem; color: #cbd5e1;">Already have an account? <a href="#" onclick="showLoginView()" style="color: #ffd700; font-weight: 600; text-decoration: none;">Sign In</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- PART 2: DASHBOARD APP Canvas (Visible when logged in) -->
+    <div id="dashboard-app-canvas" style="display: none;">
+        <!-- Main Mobile Application Canvas -->
+        <div class="app-container">
+        
+        <!-- Premium Animated Glow Lights & Floating Particles -->
+        <div class="bg-glow-lights">
+            <div class="glow-light-blue"></div>
+            <div class="glow-light-purple"></div>
+        </div>
+        <div id="particles-container" class="particles-container"></div>
+
+        <!-- Sticky Header Glass -->
+        <header class="header-glass" style="padding: 10px 20px;">
+            <a href="index.html?tab=home" class="header-logo-container">
+                <img class="header-logo" src="assets/logo.svg" alt="InfinityAdX Logo" style="width: 28px; height: 28px;">
+                <span class="header-title" style="font-size: 1.1rem; color: #00d2ff; background: none; -webkit-text-fill-color: initial;">InfinityAdX</span>
+            </a>
+            <div class="header-actions" style="gap: 12px;">
+                <button class="header-btn" onclick="openMenuDrawer()" style="width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #94a3b8; cursor: pointer;">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a href="profile.html" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #ffaa00; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 10px rgba(255, 170, 0, 0.4);">
+                    <img id="header-profile-avatar" src="" style="width: 100%; height: 100%; object-fit: cover;" alt="Profile">
+                </a>
+            </div>
+        </header>
+
+        <!-- Dynamic Views Panel (Home, Tasks, Referral) -->
+        <main class="main-content-scroll" style="flex-grow: 1; position: relative; z-index: 10;">
+            
+            <!-- VIEW 1: HOME VIEW -->
+            <div id="home-section-view" style="display: block;">
+                
+                <!-- Responsive Split Layout for PC/Desktop -->
+                <div class="dashboard-split-layout">
+                    
+                    <!-- Premium Golden Profile Card -->
+                    <div class="premium-card-wrapper">
+                        <div class="premium-gold-card">
+                            <div class="gold-card-id" id="profile-user-id-lbl">AdX-4441</div>
+                            
+                            <!-- Clickable Avatar Wrapper for Image Upload -->
+                            <div class="gold-card-avatar-wrapper" onclick="document.getElementById('gold-card-avatar-upload').click()">
+                                <img class="gold-card-avatar" id="profile-avatar-img" src="" alt="User Avatar">
+                                <div class="avatar-upload-overlay">
+                                    <i class="fa-solid fa-camera"></i>
+                                </div>
+                            </div>
+                            <input type="file" id="gold-card-avatar-upload" accept="image/*" style="display:none">
+
+                            <h2 class="gold-card-name" id="profile-user-name-lbl">Arman</h2>
+                            <span class="package-badge-blue" id="profile-package-badge-lbl">Silver Package</span>
+                        </div>
+                    </div>
+
+                    <!-- Premium Gradient Earning Cards -->
+                    <div class="section-wrapper">
+                        <h3 class="section-title"><i class="fa-solid fa-chart-line"></i> Earning Reports</h3>
+                        <div class="earnings-grid">
+                            <div class="earning-card blue">
+                                <div class="earning-icon-circle">₹</div>
+                                <div class="earning-details">
+                                    <div class="earning-value" id="today-earning-val">₹0</div>
+                                    <div class="earning-label">Today's Earnings</div>
+                                </div>
+                            </div>
+                            <div class="earning-card green">
+                                <div class="earning-icon-circle">₹</div>
+                                <div class="earning-details">
+                                    <div class="earning-value" id="weekly-earning-val">₹0</div>
+                                    <div class="earning-label">Last 7 Days Earnings</div>
+                                </div>
+                            </div>
+                            <div class="earning-card orange">
+                                <div class="earning-icon-circle">₹</div>
+                                <div class="earning-details">
+                                    <div class="earning-value" id="monthly-earning-val">₹0</div>
+                                    <div class="earning-label">Last 30 Days Earnings</div>
+                                </div>
+                            </div>
+                            <div class="earning-card purple">
+                                <div class="earning-icon-circle">₹</div>
+                                <div class="earning-details">
+                                    <div class="earning-value" id="alltime-earning-val">₹0</div>
+                                    <div class="earning-label">All Time Earnings</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div> <!-- End of split layout -->
+
+            </div>          </div>
+
+            <!-- VIEW 2: TASKS VIEW -->
+            <div id="tasks-section-view" style="display: none;">
+                <div class="section-wrapper" style="padding-top: 20px;">
+                    <div class="task-card-glass">
+                        <h3 class="section-title" style="margin-bottom: 5px;"><i class="fa-solid fa-circle-play"></i> Watch Daily Ads</h3>
+                        <p style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 20px;">Click watch to view an ad and credit ₹50 instantly to your balance.</p>
+                        
+                        <div class="task-progress-container">
+                            <div class="task-progress-text">
+                                <span>Daily Tasks Progress</span>
+                                <span id="task-progress-val-text">0/5 Completed</span>
+                            </div>
+                            <div class="task-progress-bar">
+                                <div id="task-progress-fill" class="task-progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="task-timer-countdown">
+                            <i class="fa-regular fa-clock"></i> Daily Ads Reset in: <span id="daily-ads-countdown">02h 45m</span>
+                        </div>
+
+                        <div style="background: rgba(255, 255, 255, 0.02); border-radius: 18px; padding: 15px; margin: 20px 0; text-align: center; border: 1px dashed rgba(255,255,255,0.06);">
+                            <span style="font-size: 0.75rem; color: #94a3b8; display: block; margin-bottom: 4px;">Remaining Ads for Today</span>
+                            <span style="font-size: 1.8rem; font-weight: 800; color: #ffffff;" id="task-remaining-ads-text">5</span>
+                        </div>
+
+                        <button id="claim-reward-btn" class="primary-action-btn" onclick="watchAdAndEarn()">
+                            <i class="fa-solid fa-play"></i> Watch Ad (Claim ₹50)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW 3: REFERRAL VIEW -->
+            <div id="referral-section-view" style="display: none;">
+                <div class="section-wrapper" style="padding-top: 20px;">
+                    <div class="referral-card">
+                        <h3 class="section-title" style="margin-bottom: 5px; justify-content: center;"><i class="fa-solid fa-users"></i> Affiliate Program</h3>
+                        <p style="font-size: 0.8rem; color: #94a3b8;">Share your referral link with friends and receive commission rewards instantly.</p>
+                        
+                        <!-- Custom styled mock QR Code -->
+                        <div class="qr-code-wrapper">
+                            <svg viewBox="0 0 100 100">
+                                <rect width="100" height="100" fill="white" />
+                                <rect x="10" y="10" width="20" height="20" fill="black" />
+                                <rect x="15" y="15" width="10" height="10" fill="white" />
+                                <rect x="70" y="10" width="20" height="20" fill="black" />
+                                <rect x="75" y="15" width="10" height="10" fill="white" />
+                                <rect x="10" y="70" width="20" height="20" fill="black" />
+                                <rect x="15" y="75" width="10" height="10" fill="white" />
+                                <rect x="40" y="40" width="20" height="20" fill="black" />
+                                <rect x="45" y="45" width="10" height="10" fill="white" />
+                                <!-- Random spots -->
+                                <rect x="40" y="15" width="5" height="15" fill="black" />
+                                <rect x="50" y="10" width="10" height="5" fill="black" />
+                                <rect x="15" y="45" width="15" height="5" fill="black" />
+                                <rect x="10" y="55" width="5" height="10" fill="black" />
+                                <rect x="70" y="45" width="15" height="10" fill="black" />
+                                <rect x="40" y="70" width="15" height="5" fill="black" />
+                                <rect x="55" y="80" width="20" height="10" fill="black" />
+                                <rect x="80" y="70" width="10" height="5" fill="black" />
+                            </svg>
+                        </div>
+
+                        <!-- Copy Link Box -->
+                        <div class="link-box-container">
+                            <span class="referral-link-text" id="referral-link-str">https://infinityadx.com/ref/AdX-4441</span>
+                            <button class="copy-btn" onclick="copyReferralLink()">Copy</button>
+                        </div>
+
+                        <button class="primary-action-btn" onclick="shareReferralLink()">
+                            <i class="fa-solid fa-share-nodes"></i> Share Referral Link
+                        </button>
+
+                        <!-- Referral Stats Grid -->
+                        <div class="referral-stats-grid">
+                            <div class="ref-stat-card">
+                                <div class="ref-stat-value" id="ref-today-earnings">2</div>
+                                <div class="ref-stat-label">Today's Joins</div>
+                            </div>
+                            <div class="ref-stat-card">
+                                <div class="ref-stat-value" id="ref-total-earnings">48</div>
+                                <div class="ref-stat-label">Total Referrals</div>
+                            </div>
+                            <div class="ref-stat-card">
+                                <div class="ref-stat-value" id="ref-income-earnings">₹12,500</div>
+                                <div class="ref-stat-label">Referral Income</div>
+                            </div>
+                            <div class="ref-stat-card">
+                                <div class="ref-stat-value" id="ref-commission-percent">15%</div>
+                                <div class="ref-stat-label">Commission Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Live Withdraw Popup (Notification) -->
+        <div id="live-withdraw-popup" class="live-withdraw-popup">
+            <div class="live-user-icon-circle">A</div>
+            <div class="live-withdraw-text">
+                <span class="user">Aarav (98765*****)</span> has successfully withdrawn <span class="amount">₹12,000</span> to Bank.
+            </div>
+        </div>
+
+        <!-- Hamburger Menu Drawer Overlay & Panel -->
+        <div id="menu-drawer" class="menu-drawer-overlay" onclick="closeMenuDrawer()">
+            <div class="menu-drawer-panel" onclick="event.stopPropagation()">
+                <div class="menu-drawer-header">
+                    <div class="menu-drawer-brand">
+                        <img src="assets/logo.svg" alt="Logo" style="width: 24px; height: 24px;">
+                        <span>InfinityAdX Menu</span>
+                    </div>
+                    <button class="menu-drawer-close-btn" onclick="closeMenuDrawer()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="menu-drawer-links">
+                    <a href="index.html?tab=home" class="menu-drawer-item active">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
+                    <a href="index.html?tab=tasks" class="menu-drawer-item">
+                        <i class="fa-solid fa-circle-play"></i> Tasks
+                    </a>
+                    <a href="wallet.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-wallet"></i> Wallet Ledger
+                    </a>
+                    <a href="index.html?tab=referral" class="menu-drawer-item">
+                        <i class="fa-solid fa-users"></i> Referrals
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-user"></i> My Profile
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a>
+                    <a href="https://t.me/InfinityAdXSupport" target="_blank" class="menu-drawer-item">
+                        <i class="fa-solid fa-headset"></i> Help & Support
+                    </a>
+                </div>
+
+                <div class="menu-drawer-item logout-btn-action" style="margin-bottom: 20px; cursor: pointer;" onclick="closeMenuDrawer(); localStorage.removeItem('adx_logged_in'); showToast('Signing out...', 'success'); setTimeout(() => { window.location.reload(); }, 800);">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </div>
+
+                <div class="menu-drawer-footer">
+                    <span>InfinityAdX v2.4.0</span>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- End of .app-container -->
+</div> <!-- End of #dashboard-app-canvas -->
+
+    <!-- JS Scripts -->
+    <script src="script.js"></script>
+    <script>
+        // Custom input listener for profile avatar on index.html
+        document.getElementById('gold-card-avatar-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const base64String = event.target.result;
+                    const user = getUserData();
+                    user.profileImage = base64String;
+                    saveUserData(user);
+                    
+                    document.getElementById('profile-avatar-img').src = base64String;
+                    showToast("Profile image updated!", "success");
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Countdown Timer for daily ads reset (simulation)
+        function updateAdResetCountdown() {
+            const timerEl = document.getElementById('daily-ads-countdown');
+            if (!timerEl) return;
+
+            const now = new Date();
+            const tomorrow = new Date();
+            tomorrow.setDate(now.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+
+            const diff = tomorrow - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            timerEl.innerText = `${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s`;
+        }
+        
+        setInterval(updateAdResetCountdown, 1000);
+        updateAdResetCountdown();
+    </script>
+</body>
+</html>

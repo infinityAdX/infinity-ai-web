@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinityAdX | Administrative Control Panel</title>
+    <!-- Stylesheet Link -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+    <!-- FontAwesome CDN Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Toast Notification for Admin Panel -->
+    <div id="admin-toast-container" class="toast-container"></div>
+
+    <!-- VIEW 1: ADMIN LOGIN AUTH SCREEN -->
+    <div id="admin-auth-view" class="admin-login-wrapper" style="display: flex;">
+        <div class="admin-login-card">
+            <img class="admin-login-logo" src="assets/logo.svg" alt="InfinityAdX Logo">
+            <h2 class="admin-login-title">InfinityAdX Control</h2>
+            <p class="admin-login-subtitle">Enter Administrator Access Credentials</p>
+            
+            <div class="form-group-item" style="text-align: left;">
+                <label class="form-label-title" for="admin-password-input">Admin Passcode</label>
+                <input type="password" id="admin-password-input" class="form-input-field" placeholder="Enter Admin Pin (default: admin)" value="admin">
+            </div>
+
+            <button class="primary-action-btn" style="margin-top: 15px;" onclick="handleAdminLogin()">
+                <i class="fa-solid fa-key"></i> Authenticate Credentials
+            </button>
+            
+            <div style="margin-top: 20px;">
+                <a href="index.html" style="font-size: 0.75rem; color: var(--primary); text-decoration: none;">
+                    <i class="fa-solid fa-arrow-left"></i> Return to Main App Dashboard
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- VIEW 2: ADMIN DASHBOARD CONTROL SCREEN -->
+    <div id="admin-dashboard-view" class="admin-dashboard-container">
+        
+        <!-- Navbar -->
+        <nav class="admin-navbar">
+            <a href="admin.html" class="admin-nav-brand">
+                <img src="assets/logo.svg" alt="Logo" style="width: 32px; height: 32px;">
+                <span>InfinityAdX Admin</span>
+            </a>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <a href="index.html" class="admin-nav-btn" style="background: rgba(0, 243, 255, 0.08); border-color: var(--primary); color: var(--primary); text-decoration: none;">
+                    <i class="fa-solid fa-circle-play"></i> Launch App
+                </a>
+                <button class="admin-nav-btn" onclick="logoutAdmin()">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Wrapper (Sidebar + Contents) -->
+        <div class="admin-main-wrapper">
+            
+            <!-- Sidebar Navigation -->
+            <aside class="admin-sidebar">
+                <div class="sidebar-nav-link active" onclick="switchAdminSection('users')">
+                    <i class="fa-solid fa-users-gear"></i> Manage Users
+                </div>
+                <div class="sidebar-nav-link" onclick="switchAdminSection('deposits')">
+                    <i class="fa-solid fa-circle-down"></i> Deposits Desk
+                </div>
+                <div class="sidebar-nav-link" onclick="switchAdminSection('withdrawals')">
+                    <i class="fa-solid fa-circle-up"></i> Withdrawals Desk
+                </div>
+                <div class="sidebar-nav-link" onclick="switchAdminSection('settings')">
+                    <i class="fa-solid fa-gears"></i> Core Settings
+                </div>
+            </aside>
+
+            <!-- Contents Views Panels -->
+            <main class="admin-content-view">
+                
+                <!-- Quick Stats row summary (Always visible inside dashboard main panel) -->
+                <div class="admin-stats-row">
+                    <div class="admin-stat-card">
+                        <div>
+                            <div class="admin-stat-value" id="stat-total-users">0</div>
+                            <div class="admin-stat-label">Total Users</div>
+                        </div>
+                        <div class="admin-stat-icon-circle primary">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div>
+                            <div class="admin-stat-value" id="stat-total-balance">₹0</div>
+                            <div class="admin-stat-label">Total Balances</div>
+                        </div>
+                        <div class="admin-stat-icon-circle secondary">
+                            <i class="fa-solid fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div>
+                            <div class="admin-stat-value" id="stat-pending-deposits">0</div>
+                            <div class="admin-stat-label">Pending Deposits</div>
+                        </div>
+                        <div class="admin-stat-icon-circle warning">
+                            <i class="fa-solid fa-circle-down"></i>
+                        </div>
+                    </div>
+                    <div class="admin-stat-card">
+                        <div>
+                            <div class="admin-stat-value" id="stat-pending-withdraw">0</div>
+                            <div class="admin-stat-label">Pending Withdraws</div>
+                        </div>
+                        <div class="admin-stat-icon-circle success">
+                            <i class="fa-solid fa-circle-up"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION 1: MANAGE USERS PANEL -->
+                <section id="admin-users-view" style="display: block;">
+                    <div class="admin-table-container">
+                        <div class="table-header-row">
+                            <h3 class="table-title">Registered Accounts</h3>
+                            <input type="text" class="table-search-box" id="admin-user-search-input" placeholder="Search user name or GK ID...">
+                        </div>
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>User Profile</th>
+                                    <th>GK ID</th>
+                                    <th>Active Package</th>
+                                    <th>Available Balance</th>
+                                    <th>All Time Income</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-table-body">
+                                <!-- Users list populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECTION 2: DEPOSITS DESK PANEL -->
+                <section id="admin-deposits-view" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="table-header-row">
+                            <h3 class="table-title">Deposits Queue Log</h3>
+                        </div>
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>TX ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Reference Info</th>
+                                    <th>Request Date</th>
+                                    <th>Approve / Reject Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-deposits-table-body">
+                                <!-- Deposit records populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECTION 3: WITHDRAWALS DESK PANEL -->
+                <section id="admin-withdrawals-view" style="display: none;">
+                    <div class="admin-table-container">
+                        <div class="table-header-row">
+                            <h3 class="table-title">Withdrawals Queue Log</h3>
+                        </div>
+                        <table class="admin-data-table">
+                            <thead>
+                                <tr>
+                                    <th>TX ID</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Reference Info</th>
+                                    <th>Request Date</th>
+                                    <th>Approve / Reject Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-withdrawals-table-body">
+                                <!-- Withdrawal records populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- SECTION 4: CORE SETTINGS PANEL -->
+                <section id="admin-settings-view" style="display: none;">
+                    <div class="task-card-glass" style="max-width: 600px;">
+                        <h3 class="section-title" style="margin-bottom: 20px;"><i class="fa-solid fa-sliders"></i> Global System Settings</h3>
+                        
+                        <div class="form-group-item">
+                            <label class="form-label-title" for="admin-settings-payout-min">Minimum Cashout Threshold (₹)</label>
+                            <input type="number" id="admin-settings-payout-min" class="form-input-field" placeholder="Default: 500">
+                        </div>
+
+                        <div class="form-group-item">
+                            <label class="form-label-title" for="admin-settings-pass">Admin Passcode PIN</label>
+                            <input type="text" id="admin-settings-pass" class="form-input-field" placeholder="Enter new passcode">
+                        </div>
+
+                        <div style="margin-top: 25px;">
+                            <button class="primary-action-btn" onclick="saveGlobalSettings()">
+                                <i class="fa-solid fa-floppy-disk"></i> Apply Changes
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- EDIT USER MODAL OVERLAY -->
+    <div id="edit-user-modal-overlay" class="modal-overlay">
+        <div class="modal-content-glass" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3 class="modal-title" id="edit-user-title">Editing — User</h3>
+                <button class="modal-close-btn" onclick="closeEditUserModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Profile Info Edit -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-name">Full Name</label>
+                    <input type="text" id="admin-edit-name" class="form-input-field" placeholder="Name">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-gkid">GK ID</label>
+                    <input type="text" id="admin-edit-gkid" class="form-input-field" readonly style="opacity:0.7">
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-package">Ad Package</label>
+                    <input type="text" id="admin-edit-package" class="form-input-field" placeholder="e.g. Silver Package">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-balance">Balance (₹)</label>
+                    <input type="number" id="admin-edit-balance" class="form-input-field" placeholder="Balance amount">
+                </div>
+            </div>
+
+            <!-- Earnings Edit fields -->
+            <div class="section-title" style="margin: 15px 0 10px 0; font-size: 0.8rem;"><i class="fa-solid fa-wallet"></i> Earnings Settings</div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-today" style="color: #ffd700; font-weight: 700;">Update Today (Auto Add)</label>
+                    <input type="number" id="admin-edit-today" class="form-input-field" placeholder="Today's earnings" style="border-color: rgba(255, 215, 0, 0.4);">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-last7">Edit Last 7 Days (Manual)</label>
+                    <input type="number" id="admin-edit-last7" class="form-input-field" placeholder="Last 7 days earnings">
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-last30">Edit Last 30 Days (Manual)</label>
+                    <input type="number" id="admin-edit-last30" class="form-input-field" placeholder="Last 30 days earnings">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="admin-edit-alltime">Edit All Time (Manual)</label>
+                    <input type="number" id="admin-edit-alltime" class="form-input-field" placeholder="All time earnings">
+                </div>
+            </div>
+
+            <!-- Live Preview Box -->
+            <div id="admin-live-preview-box" style="margin-top: 15px; margin-bottom: 15px; padding: 15px; border-radius: 16px; background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 215, 0, 0.25); display: none;"></div>
+
+            <div class="form-btn-actions">
+                <button class="form-cancel-btn" onclick="closeEditUserModal()">Cancel</button>
+                <button class="form-submit-btn" id="admin-save-btn" onclick="saveUserChanges()"><i class="fa-solid fa-circle-check"></i> Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts Link -->
+    <script src="admin.js"></script>
+</body>
+</html>

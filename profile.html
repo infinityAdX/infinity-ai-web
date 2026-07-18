@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script>
+        if (localStorage.getItem('adx_logged_in') !== 'true') {
+            window.location.href = 'index.html';
+        }
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfinityAdX | Profile & Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Full Screen Premium Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <img class="loading-logo" src="assets/logo.svg" alt="InfinityAdX Logo">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading Profile</div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-container">
+        
+        <!-- Premium Background Gradients & Glow -->
+        <div class="bg-glow-lights">
+            <div class="glow-light-blue"></div>
+            <div class="glow-light-purple"></div>
+        </div>
+        <div id="particles-container" class="particles-container"></div>
+
+        <!-- Sticky Header Glass -->
+        <header class="header-glass" style="padding: 10px 20px;">
+            <a href="index.html?tab=home" class="header-logo-container">
+                <img class="header-logo" src="assets/logo.svg" alt="InfinityAdX Logo" style="width: 28px; height: 28px;">
+                <span class="header-title" style="font-size: 1.1rem; color: #00d2ff; background: none; -webkit-text-fill-color: initial;">My Account</span>
+            </a>
+            <div class="header-actions" style="gap: 12px;">
+                <button class="header-btn" onclick="openMenuDrawer()" style="width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); color: #94a3b8; cursor: pointer;">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <a href="profile.html" style="width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid #ffaa00; overflow: hidden; display: flex; justify-content: center; align-items: center; box-shadow: 0 0 10px rgba(255, 170, 0, 0.4);">
+                    <img id="header-profile-avatar" src="" style="width: 100%; height: 100%; object-fit: cover;" alt="Profile">
+                </a>
+            </div>
+        </header>
+
+        <main class="main-content-scroll" style="flex-grow: 1; padding: 20px; z-index: 10;">
+
+            <!-- Profile Summary Section -->
+            <div style="text-align: center; margin-bottom: 25px;">
+                <div class="gold-card-avatar-wrapper" style="margin: 0 auto 12px auto; border-color: var(--primary); box-shadow: 0 0 20px var(--primary-glow);" onclick="document.getElementById('profile-avatar-upload').click()">
+                    <img class="gold-card-avatar" id="profile-avatar-img" src="" alt="Profile Image">
+                    <div class="avatar-upload-overlay">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                </div>
+                <input type="file" id="profile-avatar-upload" accept="image/*" style="display:none">
+                
+                <h2 id="profile-user-name-lbl" style="font-family: var(--font-heading); font-weight:700; color:white; font-size:1.4rem;">Arman</h2>
+                <div style="font-size: 0.8rem; color: #94a3b8; margin-top: 4px;">GK ID: <span id="profile-user-id-lbl" style="color:var(--primary); font-weight:700;">AdX-4441</span></div>
+                <span class="package-badge-blue" id="profile-package-badge-lbl" style="margin-top: 8px; display: inline-block;">Silver Package</span>
+            </div>
+
+            <!-- Profile Fields/Forms Settings -->
+            <div class="settings-list-wrapper" style="margin-bottom: 30px;">
+                <div class="section-title"><i class="fa-solid fa-user-edit"></i> Edit Details</div>
+                
+                <!-- Personal Info Row -->
+                <div class="setting-row-item" onclick="openEditProfileModal()">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <div>
+                            <div class="setting-title-text">Personal Details</div>
+                            <div class="setting-value-text" id="setting-summary-name">Arman (AdX-4441)</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-angle-right" style="color: #64748b; font-size:0.8rem"></i>
+                </div>
+
+                <!-- UPI Address Row -->
+                <div class="setting-row-item" onclick="openUpiModal()">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <div>
+                            <div class="setting-title-text">UPI Settings</div>
+                            <div class="setting-value-text" id="setting-summary-upi">arman@upi</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-angle-right" style="color: #64748b; font-size:0.8rem"></i>
+                </div>
+
+                <!-- Bank Info Row -->
+                <div class="setting-row-item" onclick="openBankModal()">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <div>
+                            <div class="setting-title-text">Bank Account Settings</div>
+                            <div class="setting-value-text" id="setting-summary-bank">Bank of Baroda (...3210)</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-angle-right" style="color: #64748b; font-size:0.8rem"></i>
+                </div>
+
+                <!-- Password Row -->
+                <div class="setting-row-item" onclick="openPasswordModal()">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-lock"></i>
+                        <div>
+                            <div class="setting-title-text">Security Settings</div>
+                            <div class="setting-value-text">Change Account Password</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-angle-right" style="color: #64748b; font-size:0.8rem"></i>
+                </div>
+            </div>
+
+            <!-- Premium Packages Section -->
+            <div class="settings-list-wrapper" style="margin-bottom: 30px;">
+                <div class="section-title"><i class="fa-solid fa-gem"></i> Premium Ad Packages</div>
+                
+                <!-- Silver Card -->
+                <div class="package-card" style="margin-top: 15px;">
+                    <div class="package-header">
+                        <h4 class="package-name">Silver Package</h4>
+                        <div class="package-price">₹1,000</div>
+                    </div>
+                    <ul class="package-benefits">
+                        <li><i class="fa-solid fa-circle-check"></i> 5 Ads Daily</li>
+                        <li><i class="fa-solid fa-circle-check"></i> ₹50 Daily Ads Earning</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 10% Direct Referral Commission</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 30 Days Validity</li>
+                    </ul>
+                    <button class="package-upgrade-btn" onclick="purchaseUpgradePackage('Silver', 1000)">Upgrade Now</button>
+                </div>
+
+                <!-- Gold Card -->
+                <div class="package-card gold-border">
+                    <div class="package-header">
+                        <h4 class="package-name text-gradient-gold">Golden Package</h4>
+                        <div class="package-price">₹2,500</div>
+                    </div>
+                    <ul class="package-benefits">
+                        <li><i class="fa-solid fa-circle-check"></i> 10 Ads Daily</li>
+                        <li><i class="fa-solid fa-circle-check"></i> ₹125 Daily Ads Earning</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 12% Direct Referral Commission</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 45 Days Validity</li>
+                    </ul>
+                    <button class="package-upgrade-btn" onclick="purchaseUpgradePackage('Golden', 2500)">Upgrade Now</button>
+                </div>
+
+                <!-- Platinum Card -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <h4 class="package-name text-gradient-purple">Platinum Package</h4>
+                        <div class="package-price">₹5,000</div>
+                    </div>
+                    <ul class="package-benefits">
+                        <li><i class="fa-solid fa-circle-check"></i> 15 Ads Daily</li>
+                        <li><i class="fa-solid fa-circle-check"></i> ₹250 Daily Ads Earning</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 15% Direct Referral Commission</li>
+                        <li><i class="fa-solid fa-circle-check"></i> 60 Days Validity</li>
+                    </ul>
+                    <button class="package-upgrade-btn" onclick="purchaseUpgradePackage('Platinum', 5000)">Upgrade Now</button>
+                </div>
+            </div>
+
+            <!-- Preferences Panel -->
+            <div class="settings-list-wrapper" style="margin-bottom: 30px;">
+                <div class="section-title"><i class="fa-solid fa-sliders"></i> Preferences</div>
+                
+                <!-- Dark Mode -->
+                <div class="setting-row-item">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-moon"></i>
+                        <span class="setting-title-text">Dark UI Theme</span>
+                    </div>
+                    <label class="switch-control">
+                        <input type="checkbox" checked onchange="showToast('Dark Mode is mandatory for Luxury UI', 'error'); this.checked = true;">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Notifications -->
+                <div class="setting-row-item">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="setting-title-text">Live Withdrawal Alerts</span>
+                    </div>
+                    <label class="switch-control">
+                        <input type="checkbox" checked id="alerts-toggle-switch">
+                        <span class="switch-slider"></span>
+                    </label>
+                </div>
+
+                <!-- Language -->
+                <div class="setting-row-item">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <span class="setting-title-text">App Language</span>
+                    </div>
+                    <span class="setting-value-text" style="color:var(--primary); font-weight:700">English (IN)</span>
+                </div>
+            </div>
+
+            <!-- System Info / Admin Access -->
+            <div class="settings-list-wrapper">
+                <div class="section-title"><i class="fa-solid fa-info-circle"></i> App Administration</div>
+                
+                <!-- Link to Admin Panel -->
+                <a href="admin.html" class="setting-row-item" style="text-decoration: none;">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-shield-halved" style="color: #ffa500;"></i>
+                        <div>
+                            <div class="setting-title-text" style="color:#ffa500; font-weight:700">Admin Control Panel</div>
+                            <div class="setting-value-text">Review deposits, payouts & users</div>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-key" style="color: #ffa500; font-size:0.8rem"></i>
+                </a>
+
+                <div class="setting-row-item" onclick="showToast('InfinityAdX v2.4 (Premium Build)', 'success')">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span class="setting-title-text">About App / Support</span>
+                    </div>
+                    <span class="setting-value-text">v2.4.0</span>
+                </div>
+
+                <div class="setting-row-item logout-btn-action" onclick="logoutUser()">
+                    <div class="setting-left-info">
+                        <i class="fa-solid fa-arrow-right-from-bracket" style="color:#ff5252"></i>
+                        <span class="setting-title-text" style="color:#ff5252; font-weight:700">Sign Out Dashboard</span>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Edit Profile Modal Overlay -->
+        <div id="edit-profile-modal" class="modal-overlay">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <h3 class="modal-title">Edit Profile</h3>
+                    <button class="modal-close-btn" onclick="closeEditProfileModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-name-input">Full Name</label>
+                    <input type="text" id="edit-name-input" class="form-input-field" placeholder="Enter Full Name">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-gkid-input">GK ID</label>
+                    <input type="text" id="edit-gkid-input" class="form-input-field" readonly style="opacity: 0.7;">
+                    <div class="form-input-note">GK ID is a unique key and cannot be altered.</div>
+                </div>
+                <div class="form-btn-actions">
+                    <button class="form-cancel-btn" onclick="closeEditProfileModal()">Cancel</button>
+                    <button class="form-submit-btn" onclick="submitEditProfileForm()">Save Details</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit UPI Modal Overlay -->
+        <div id="edit-upi-modal" class="modal-overlay">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <h3 class="modal-title">UPI Settings</h3>
+                    <button class="modal-close-btn" onclick="closeUpiModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-upi-input">UPI Address VPA</label>
+                    <input type="text" id="edit-upi-input" class="form-input-field" placeholder="example@upi">
+                </div>
+                <div class="form-btn-actions">
+                    <button class="form-cancel-btn" onclick="closeUpiModal()">Cancel</button>
+                    <button class="form-submit-btn" onclick="submitUpiForm()">Save UPI</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Bank Modal Overlay -->
+        <div id="edit-bank-modal" class="modal-overlay">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <h3 class="modal-title">Bank Details</h3>
+                    <button class="modal-close-btn" onclick="closeBankModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-bank-holder">Account Holder Name</label>
+                    <input type="text" id="edit-bank-holder" class="form-input-field" placeholder="Holder Name">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-bank-name">Bank Name</label>
+                    <input type="text" id="edit-bank-name" class="form-input-field" placeholder="Bank Name">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-bank-acc">Account Number</label>
+                    <input type="text" id="edit-bank-acc" class="form-input-field" placeholder="Account Number">
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-bank-ifsc">IFSC Code</label>
+                    <input type="text" id="edit-bank-ifsc" class="form-input-field" placeholder="IFSC Code">
+                </div>
+                <div class="form-btn-actions">
+                    <button class="form-cancel-btn" onclick="closeBankModal()">Cancel</button>
+                    <button class="form-submit-btn" onclick="submitBankForm()">Save Account</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Password Modal Overlay -->
+        <div id="edit-password-modal" class="modal-overlay">
+            <div class="modal-content-glass">
+                <div class="modal-header">
+                    <h3 class="modal-title">Update Password</h3>
+                    <button class="modal-close-btn" onclick="closePasswordModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="form-group-item">
+                    <label class="form-label-title" for="edit-pass-input">New Password</label>
+                    <input type="password" id="edit-pass-input" class="form-input-field" placeholder="Enter new password">
+                </div>
+                <div class="form-btn-actions">
+                    <button class="form-cancel-btn" onclick="closePasswordModal()">Cancel</button>
+                    <button class="form-submit-btn" onclick="submitPasswordForm()">Change Pin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hamburger Menu Drawer Overlay & Panel -->
+        <div id="menu-drawer" class="menu-drawer-overlay" onclick="closeMenuDrawer()">
+            <div class="menu-drawer-panel" onclick="event.stopPropagation()">
+                <div class="menu-drawer-header">
+                    <div class="menu-drawer-brand">
+                        <img src="assets/logo.svg" alt="Logo" style="width: 24px; height: 24px;">
+                        <span>InfinityAdX Menu</span>
+                    </div>
+                    <button class="menu-drawer-close-btn" onclick="closeMenuDrawer()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="menu-drawer-links">
+                    <a href="index.html?tab=home" class="menu-drawer-item">
+                        <i class="fa-solid fa-house"></i> Home
+                    </a>
+                    <a href="index.html?tab=tasks" class="menu-drawer-item">
+                        <i class="fa-solid fa-circle-play"></i> Tasks
+                    </a>
+                    <a href="wallet.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-wallet"></i> Wallet Ledger
+                    </a>
+                    <a href="index.html?tab=referral" class="menu-drawer-item">
+                        <i class="fa-solid fa-users"></i> Referrals
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item active">
+                        <i class="fa-solid fa-user"></i> My Profile
+                    </a>
+                    <a href="profile.html" class="menu-drawer-item">
+                        <i class="fa-solid fa-gear"></i> Settings
+                    </a>
+                    <a href="https://t.me/InfinityAdXSupport" target="_blank" class="menu-drawer-item">
+                        <i class="fa-solid fa-headset"></i> Help & Support
+                    </a>
+                </div>
+
+                <div class="menu-drawer-item logout-btn-action" style="margin-bottom: 20px; cursor: pointer;" onclick="closeMenuDrawer(); logoutUser();">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </div>
+
+                <div class="menu-drawer-footer">
+                    <span>InfinityAdX v2.4.0</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Update summaries on Page Load
+        function updateProfileSummaries(user) {
+            document.getElementById('setting-summary-name').innerText = `${user.name} (${user.gkid})`;
+            document.getElementById('setting-summary-upi').innerText = user.upi || 'Not linked';
+            
+            if (user.bank && user.bank.account) {
+                document.getElementById('setting-summary-bank').innerText = `${user.bank.bankName} (...${user.bank.account.slice(-4)})`;
+            } else {
+                document.getElementById('setting-summary-bank').innerText = 'Not linked';
+            }
+        }
+
+        // Image upload handling
+        document.getElementById('profile-avatar-upload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const base64String = event.target.result;
+                    const user = getUserData();
+                    user.profileImage = base64String;
+                    saveUserData(user);
+                    
+                    document.getElementById('profile-avatar-img').src = base64String;
+                    showToast("Avatar image updated!", "success");
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Edit Profile Modal
+        function openEditProfileModal() {
+            const user = getUserData();
+            document.getElementById('edit-name-input').value = user.name;
+            document.getElementById('edit-gkid-input').value = user.gkid;
+            document.getElementById('edit-profile-modal').classList.add('active');
+        }
+        function closeEditProfileModal() {
+            document.getElementById('edit-profile-modal').classList.remove('active');
+        }
+        function submitEditProfileForm() {
+            const user = getUserData();
+            const newName = document.getElementById('edit-name-input').value.trim();
+            if (newName === '') {
+                showToast("Name cannot be empty!", "error");
+                return;
+            }
+            user.name = newName;
+            saveUserData(user);
+            
+            // Sync page text
+            document.getElementById('profile-user-name-lbl').innerText = newName;
+            updateProfileSummaries(user);
+            closeEditProfileModal();
+            showToast("Profile details updated!", "success");
+        }
+
+        // UPI Modal
+        function openUpiModal() {
+            const user = getUserData();
+            document.getElementById('edit-upi-input').value = user.upi || '';
+            document.getElementById('edit-upi-modal').classList.add('active');
+        }
+        function closeUpiModal() {
+            document.getElementById('edit-upi-modal').classList.remove('active');
+        }
+        function submitUpiForm() {
+            const user = getUserData();
+            const newUpi = document.getElementById('edit-upi-input').value.trim();
+            if (newUpi === '') {
+                showToast("UPI address cannot be empty!", "error");
+                return;
+            }
+            user.upi = newUpi;
+            saveUserData(user);
+            updateProfileSummaries(user);
+            closeUpiModal();
+            showToast("UPI details updated!", "success");
+        }
+
+        // Bank Modal
+        function openBankModal() {
+            const user = getUserData();
+            document.getElementById('edit-bank-holder').value = user.bank.holder || '';
+            document.getElementById('edit-bank-name').value = user.bank.bankName || '';
+            document.getElementById('edit-bank-acc').value = user.bank.account || '';
+            document.getElementById('edit-bank-ifsc').value = user.bank.ifsc || '';
+            document.getElementById('edit-bank-modal').classList.add('active');
+        }
+        function closeBankModal() {
+            document.getElementById('edit-bank-modal').classList.remove('active');
+        }
+        function submitBankForm() {
+            const user = getUserData();
+            const holder = document.getElementById('edit-bank-holder').value.trim();
+            const bankName = document.getElementById('edit-bank-name').value.trim();
+            const acc = document.getElementById('edit-bank-acc').value.trim();
+            const ifsc = document.getElementById('edit-bank-ifsc').value.trim();
+
+            if (holder === '' || bankName === '' || acc === '' || ifsc === '') {
+                showToast("All bank fields are required", "error");
+                return;
+            }
+
+            user.bank = { holder, bankName, account: acc, ifsc };
+            saveUserData(user);
+            updateProfileSummaries(user);
+            closeBankModal();
+            showToast("Bank account updated!", "success");
+        }
+
+        // Password Modal
+        function openPasswordModal() {
+            document.getElementById('edit-pass-input').value = '';
+            document.getElementById('edit-password-modal').classList.add('active');
+        }
+        function closePasswordModal() {
+            document.getElementById('edit-password-modal').classList.remove('active');
+        }
+        function submitPasswordForm() {
+            const user = getUserData();
+            const newPass = document.getElementById('edit-pass-input').value;
+            if (newPass.length < 4) {
+                showToast("Password must be 4+ characters!", "error");
+                return;
+            }
+            user.password = newPass;
+            saveUserData(user);
+            closePasswordModal();
+            showToast("Security password updated!", "success");
+        }
+
+        // Logout
+        function logoutUser() {
+            localStorage.removeItem('adx_logged_in');
+            showToast("Signing out...", "success");
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 800);
+        }
+
+        // Boot
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getUserData();
+            updateProfileSummaries(user);
+            
+            // Listen to alerts toggle switch
+            document.getElementById('alerts-toggle-switch').addEventListener('change', function() {
+                if (this.checked) {
+                    showToast("Live alerts activated", "success");
+                } else {
+                    showToast("Withdrawal alerts muted", "success");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
